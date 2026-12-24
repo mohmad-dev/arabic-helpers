@@ -1,0 +1,47 @@
+{
+    "authors": [
+        {
+            "homepage": "https://github.com/mohmad-dev",
+            "name": "Mohamed Ahmed Marai Omar"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "MohmadDev\\ArabicHelpers\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MohmadDev\\ArabicHelpers\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "description": "Framework-agnostic PHP helpers for Arabic text and Egyptian data: mobile numbers, digits, slugs, text normalization, EGP money formatting and Arabic pluralization.",
+    "keywords": [
+        "arabic",
+        "egypt",
+        "egp",
+        "slugify",
+        "pluralization",
+        "phone",
+        "rtl",
+        "localization"
+    ],
+    "license": "MIT",
+    "minimum-stability": "stable",
+    "name": "mohmad-dev/arabic-helpers",
+    "prefer-stable": true,
+    "require": {
+        "ext-mbstring": "*",
+        "php": "^8.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "type": "library"
+}
