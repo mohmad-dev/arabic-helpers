@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-25
+
+### Added
+
+- `ArabicDate`: Arabic Gregorian month/weekday names with Egyptian
+  (default) and standard variants, weekday and Arabic-Indic digit
+  options. Closes #2.
+- `SaudiMobile`: normalize/validate Saudi mobile numbers
+  (050/053/054/055/056/057/058/059) to E.164 and local formats,
+  operator lookup, human-readable grouping. Addresses #1 (Saudi
+  first; other Gulf countries still welcome).
+- `Arabic::arabicDate()` and `Arabic::normalizeSaudiMobile()`
+  facade shortcuts.
+
 ## [0.1.0] - 2026-12-24
 
 ### Added

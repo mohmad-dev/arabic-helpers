@@ -2,8 +2,9 @@
 
 Framework-agnostic PHP helpers for Arabic text and Egyptian data — the
 small utilities every Arabic/RTL product ends up rewriting: Egyptian
-mobile numbers, Arabic-Indic digits, Arabic slugs, text normalization
-for search, EGP money formatting, and correct Arabic pluralization.
+Egyptian and Saudi mobile numbers, Arabic-Indic digits, Arabic slugs,
+text normalization for search, EGP money formatting, correct Arabic
+pluralization, and Arabic date/month names.
 
 No framework dependency in the core. Works in plain PHP, Laravel,
 Symfony, WordPress, or anywhere Composer runs.
@@ -128,6 +129,33 @@ Plural::label(5, $forms, arabicDigits: true); // "٥ منتجات"
 Plural::category(103);       // "few"
 ```
 
+### Saudi mobile numbers
+
+```php
+use MohmadDev\ArabicHelpers\SaudiMobile;
+
+SaudiMobile::normalize('0501 234 567');       // "+966501234567"
+SaudiMobile::normalize('+966 54 123 4567');   // "+966541234567"
+SaudiMobile::isValid('0511234567');           // false (unknown prefix)
+SaudiMobile::operator('0581234567');          // "Zain" (original range)
+SaudiMobile::formatInternational('0501234567'); // "+966 50 123 4567"
+```
+
+### Arabic dates
+
+```php
+use MohmadDev\ArabicHelpers\ArabicDate;
+
+$date = new DateTimeImmutable('2026-12-25');
+ArabicDate::format($date);                              // "25 ديسمبر 2026"
+ArabicDate::format($date, withWeekday: true);           // "الجمعة، 25 ديسمبر 2026"
+ArabicDate::format($date, arabicDigits: true);          // "٢٥ ديسمبر ٢٠٢٦"
+ArabicDate::monthName(1, 'standard');                   // "كانون الثاني"
+ArabicDate::monthName(1);                               // "يناير" (Egyptian, default)
+```
+
+Gregorian dates only — no Hijri conversion.
+
 ### Shortcuts
 
 ```php
@@ -138,6 +166,8 @@ Arabic::slug('أفضل عيادات');
 Arabic::normalizeMobile('0101 234 5678');
 Arabic::egp(250);
 Arabic::plural(3, $forms);
+Arabic::arabicDate(new DateTimeImmutable());
+Arabic::normalizeSaudiMobile('0501234567');
 ```
 
 ## Development
