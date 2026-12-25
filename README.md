@@ -141,6 +141,22 @@ SaudiMobile::operator('0581234567');          // "Zain" (original range)
 SaudiMobile::formatInternational('0501234567'); // "+966 50 123 4567"
 ```
 
+### Gulf mobile numbers (UAE, Kuwait, Qatar, Bahrain, Oman)
+
+Bare local numbers are ambiguous across the 8-digit countries, so pass
+the ISO country code — or use the international prefix and let it be
+detected.
+
+```php
+use MohmadDev\ArabicHelpers\GulfMobile;
+
+GulfMobile::normalize('0501234567', 'AE');    // "+971501234567"
+GulfMobile::normalize('51234567', 'KW');      // "+96551234567"
+GulfMobile::normalize('+974 7123 4567');      // "+97471234567"
+GulfMobile::detectCountry('+96891234567');    // "OM"
+GulfMobile::isValid('51234567');              // false (country required)
+```
+
 ### Arabic dates
 
 ```php
@@ -168,6 +184,7 @@ Arabic::egp(250);
 Arabic::plural(3, $forms);
 Arabic::arabicDate(new DateTimeImmutable());
 Arabic::normalizeSaudiMobile('0501234567');
+Arabic::normalizeGulfMobile('51234567', 'KW');
 ```
 
 ## Development
