@@ -47,6 +47,12 @@ final class Arabic
         return SaudiMobile::normalize($number);
     }
 
+    /** Gulf mobile (AE/KW/QA/BH/OM); country may be omitted with an international prefix. */
+    public static function normalizeGulfMobile(?string $number, ?string $country = null): ?string
+    {
+        return GulfMobile::normalize($number, $country);
+    }
+
     public static function arabicDate(DateTimeInterface $date, bool $withWeekday = false): string
     {
         return ArabicDate::format($date, withWeekday: $withWeekday);
