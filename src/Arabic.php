@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace MohmadDev\ArabicHelpers;
 
+use DateTimeInterface;
+
 /**
  * Convenience facade with short static shortcuts to the individual
  * helper classes. Use the dedicated classes when you need full options.
@@ -38,6 +40,16 @@ final class Arabic
     public static function isValidMobile(?string $number): bool
     {
         return EgyptianMobile::isValid($number);
+    }
+
+    public static function normalizeSaudiMobile(?string $number): ?string
+    {
+        return SaudiMobile::normalize($number);
+    }
+
+    public static function arabicDate(DateTimeInterface $date, bool $withWeekday = false): string
+    {
+        return ArabicDate::format($date, withWeekday: $withWeekday);
     }
 
     public static function egp(int|float|string $amount, bool $arabicDigits = false): string
