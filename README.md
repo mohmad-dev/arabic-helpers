@@ -213,3 +213,22 @@ composer require mohmad-dev/arabic-helpers
 ```
 
 المساهمات مرحب بها، خصوصًا حالات حقيقية من لهجات وبلاد عربية مختلفة.
+
+
+## UAE mobile numbers / أرقام موبايل الإمارات
+
+```php
+use MohmadDev\ArabicHelpers\UaeMobile;
+
+UaeMobile::normalize('050 123 4567');        // "+971501234567"
+UaeMobile::normalize('+971 55 123 4567');    // "+971551234567"
+UaeMobile::normalize('٠٥٠١٢٣٤٥٦٧');          // "+971501234567" (Arabic-Indic digits)
+UaeMobile::normalize('0511234567');          // null (not a valid prefix)
+UaeMobile::isValid('0581234567');            // true
+UaeMobile::toLocal('+971501234567');         // "0501234567"
+UaeMobile::formatLocal('0501234567');        // "050 123 4567"
+UaeMobile::formatInternational('0501234567');// "+971 50 123 4567"
+UaeMobile::operator('0501234567');           // "e&" (original range; portability may have moved it)
+```
+
+Valid prefixes: `050`/`052`/`054`/`056` e& (Etisalat), `055`/`058` du. Local, `+971`, `00971`, bare country-code and bare national forms are all accepted, with spaces, dashes, dots, parentheses, and Arabic-Indic digits.
